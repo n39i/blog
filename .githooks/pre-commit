@@ -1,0 +1,11 @@
+#!/bin/sh
+# Guard against `go mod tidy` removing the PaperMod require from go.mod.
+# The theme is imported by Hugo (hugo.yaml), not by Go code, so go mod tidy
+# treats it as unused. Use `mise run tidy` (hugo mod tidy) instead.
+if ! git show :go.mod 2>/dev/null | grep -q 'github.com/adityatelange/hugo-PaperMod'; then
+  echo "error: go.mod is missing the PaperMod require." >&2
+  echo "Did you run 'go mod tidy'? Restore it with:" >&2
+  echo "  hugo mod get github.com/adityatelange/hugo-PaperMod" >&2
+  echo "  mise run tidy" >&2
+  exit 1
+fi

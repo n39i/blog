@@ -1,0 +1,60 @@
+baseURL: 'https://l4t3x.site/'
+locale: ja
+defaultContentLanguage: ja
+title: らてふのラはカレーのラ
+module:
+  imports:
+    - path: github.com/adityatelange/hugo-PaperMod
+enableRobotsTXT: true
+uglyURLs:
+  posts: true
+permalinks:
+  page:
+    posts: /:slugorcontentbasename/
+pagination:
+  pagerSize: 10
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+caches:
+  images:
+    dir: :cacheDir/images
+params:
+  env: production
+  author: L4T3X
+  defaultTheme: auto
+  ShowToc: true
+  TocOpen: false
+  DateFormat: '2006年1月2日'
+menu:
+  main:
+    - identifier: posts
+      name: 記事
+      url: /posts/
+      weight: 10
+    - identifier: archives
+      name: アーカイブ
+      url: /archives/
+      weight: 20
+    - identifier: categories
+      name: カテゴリ
+      url: /categories/
+      weight: 30
+    - identifier: tags
+      name: タグ
+      url: /tags/
+      weight: 40
+    - identifier: search
+      name: 検索
+      url: /search/
+      weight: 50
+    - identifier: privacy
+      name: プライバシーポリシー
+      url: /privacy-policy/
+      weight: 60

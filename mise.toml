@@ -1,0 +1,29 @@
+[tools]
+go = "1.27.5"
+hugo = "0.172.4"
+golangci-lint = "2.16.0"
+arbitre = "3.1.0"
+
+[tasks.lint-go]
+description = "Lint Go code with golangci-lint"
+run = "golangci-lint run ./..."
+
+[tasks.lint-actions]
+description = "Lint GitHub Actions workflows with arbitre"
+run = "arbitre"
+
+[tasks.lint]
+description = "Run all static analysis"
+depends = ["lint-go", "lint-actions", "lint-module"]
+
+[settings]
+lockfile = true
+lockfile_platforms = ["linux-x64", "macos-arm64"]
+
+[tasks.tidy]
+description = "Tidy Hugo module dependencies (use instead of go mod tidy)"
+run = "hugo mod tidy"
+
+[tasks.lint-module]
+description = "Check the PaperMod require is still in go.mod"
+run = "grep -q 'github.com/adityatelange/hugo-PaperMod' go.mod"
